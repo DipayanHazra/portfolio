@@ -23,7 +23,7 @@ h3{font:400 1.7rem var(--serif)}
 .btn.icon{padding:0;border-radius:50%;justify-content:center}
 .arr{width:1em;height:1em;transition:transform .4s var(--ease);flex:none}a:hover .arr,.btn:hover .arr{transform:translate(3px,-3px)}
 .marquee{overflow:hidden;white-space:nowrap;background:var(--sap);color:#fff;padding:.8rem 0}
-.track{display:flex;width:max-content;animation:m 28s linear infinite}.track ul{display:flex;gap:3rem;padding-inline:1.5rem;list-style:none;font:italic 1.35rem var(--serif)}@keyframes m{to{transform:translateX(-50%)}}
+.track{display:flex;width:max-content;animation:m 150s linear infinite;will-change:transform}.track ul{display:flex;gap:3rem;padding-inline:1.5rem;list-style:none;font:italic 1.35rem var(--serif)}@keyframes m{to{transform:translateX(-50%)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
 .card{padding:1.6rem;transition:transform .5s var(--ease),border-color .5s}.card:hover{transform:translateY(-6px);border-color:var(--leaf)}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}

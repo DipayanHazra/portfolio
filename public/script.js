@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 $('#year').textContent=new Date().getFullYear();
-const list='<ul>'+['HTML & CSS','JavaScript','Frontend','Backend','APIs','Made in India'].map(t=>`<li>✳ ${t.replace('&','&amp;')}</li>`).join('')+'</ul>';
+const list='<ul>'+['HTML & CSS','JavaScript','Frontend','Backend','APIs','Made in India'].map(t=>`<li>✳ ${t.replace('&','&amp;')}</li>`).join('').repeat(matchMedia('(prefers-reduced-motion: reduce)').matches?1:4)+'</ul>';
 $('.track').innerHTML=list+list.replace('<ul>','<ul aria-hidden="true">');
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add('in'),io.unobserve(e.target))));
 document.querySelectorAll('.r').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);el.addEventListener('transitionend',()=>el.style.transitionDelay='0s',{once:true})});
