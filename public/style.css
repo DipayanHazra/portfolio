@@ -55,4 +55,3 @@ dialog#tip::backdrop{background:rgba(2,4,2,0);backdrop-filter:blur(0);transition
 dialog#tip[open]::backdrop{background:rgba(2,4,2,.65);backdrop-filter:blur(10px)}
 @starting-style{dialog#tip[open]{opacity:0;transform:scale(.7) translateY(30px);filter:blur(14px)}dialog#tip[open]::backdrop{background:rgba(2,4,2,0);backdrop-filter:blur(0)}}
 #menu:active,#coffee:active{transform:scale(.86);transition-duration:.12s}
-.skmain{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px}

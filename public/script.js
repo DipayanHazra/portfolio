@@ -34,11 +34,11 @@ if(!CSS.supports('-webkit-touch-callout','none')&&!matchMedia('(prefers-reduced-
 // Swap pages in place so the background video never restarts
 const PAGES=/(\/|\/(index|about|quote)(\.html)?)$/;
 let here=location.pathname,visit=0;
-const skMain='<main class="skmain" aria-busy="true"><div class="sk" style="width:min(520px,80%);height:clamp(48px,9vw,110px)"></div><div class="sk" style="width:min(400px,62%);height:clamp(48px,9vw,110px)"></div><div class="sk" style="width:min(340px,75%);height:18px"></div><div style="display:flex;gap:10px"><div class="sk" style="width:130px;height:46px;border-radius:99px"></div><div class="sk" style="width:120px;height:46px;border-radius:99px"></div></div></main>';
+const SK={"home": "<main class=\"skmain\" aria-busy=\"true\"><div class=\"skw skc\"><div class=\"skh\"><div class=\"sk \" style=\"width:min(5.6em,100%);height:var(--h)\"></div><div class=\"sk \" style=\"width:2em;height:var(--h);margin-left:.6em\"></div></div><div class=\"sk \" style=\"width:min(20rem,85%);height:18px;margin:8px 0 14px\"></div><div class=\"skr\"><div class=\"sk skp\" style=\"width:132px;height:48px\"></div><div class=\"sk skp\" style=\"width:118px;height:48px\"></div></div></div></main>", "about": "<main class=\"skmain\" aria-busy=\"true\"><div class=\"skw skt\"><div class=\"skh\"><div class=\"sk \" style=\"width:2em;height:var(--h)\"></div><div class=\"sk \" style=\"width:2.4em;height:var(--h);margin-left:.6em\"></div></div><div class=\"sk skbox\" style=\"height:auto;padding:1.6rem;display:grid;gap:14px;border-radius:22px\"><div class=\"sk \" style=\"width:60%;height:14px;margin:0\"></div><div class=\"sk \" style=\"width:100%;height:14px;margin:0\"></div><div class=\"sk \" style=\"width:90%;height:14px;margin:0\"></div><div class=\"sk \" style=\"width:95%;height:14px;margin:0\"></div><div class=\"sk \" style=\"width:70%;height:14px;margin:0\"></div></div><div class=\"sk \" style=\"height:52px;border-radius:0;margin-top:1.5rem\"></div></div></main>", "quote": "<main class=\"skmain\" aria-busy=\"true\"><div class=\"skw skt\"><div class=\"skh\"><div class=\"sk \" style=\"width:2.1em;height:var(--h)\"></div><div class=\"sk \" style=\"width:2.2em;height:var(--h);margin-left:.6em\"></div></div><div class=\"sk \" style=\"width:min(19rem,80%);height:18px;margin:0\"></div><div class=\"skg\"><div class=\"sk \" style=\"height:170px;border-radius:22px\"></div><div class=\"sk \" style=\"height:170px;border-radius:22px\"></div></div><div class=\"sk \" style=\"height:380px;border-radius:22px\"></div></div></main>"};
 async function go(url,push){
   const id=++visit;setMenu(false);
   // placeholder only if the next page is slow to arrive
-  const wait=setTimeout(()=>{document.querySelectorAll('body>main,body>.marquee').forEach(el=>el.remove());$('body>footer').insertAdjacentHTML('beforebegin',skMain);scrollTo({top:0,behavior:'instant'})},300);
+  const wait=setTimeout(()=>{document.querySelectorAll('body>main,body>.marquee').forEach(el=>el.remove());$('body>footer').insertAdjacentHTML('beforebegin',SK[/about/.test(url)?'about':/quote/.test(url)?'quote':'home']);scrollTo({top:0,behavior:'instant'})},150);
   try{
     const r=await fetch(url);if(!r.ok)throw 0;
     const doc=new DOMParser().parseFromString(await r.text(),'text/html');
@@ -58,5 +58,5 @@ addEventListener('click',e=>{
   e.preventDefault();go(a.href,true);
 });
 addEventListener('popstate',()=>{if(location.pathname!==here)go(location.href,false)});
-// hide the first-load skeleton once fonts are ready (4s at most)
-Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,4000))]).then(()=>$('#skel').classList.add('done'));
+// hide the first-load skeleton once fonts are ready (0.5s at most)
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,500))]).then(()=>$('#skel').classList.add('done'));
