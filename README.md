@@ -1,18 +1,29 @@
 # Dipayan Hazra · Portfolio
 
-One-page full-stack portfolio: frosted glass over a video background, with a zero-dependency Node backend.
+My personal portfolio: a three-page site with frosted glass panels over a video of lilies, in beige, deep green and black.
 
-## Run
-    npm start
-Then open http://localhost:3000 (Node 18+).
+## What I used
+- HTML, CSS and vanilla JavaScript
+- A Vercel serverless function (Node.js) for my latest GitHub repos
+- Instrument Serif and DM Sans
+
+## Features
+- Responsive layout with scroll reveal animations
+- Scrolling skills strip
+- Latest projects loaded from GitHub and cached for 30 minutes
+- Contact form that opens your email app
+- Respects reduced motion settings
 
 ## Structure
-    server.js          static files, /api/contact, /api/repos
-    public/index.html  markup
-    public/style.css   styles
-    public/script.js   behaviour
-    public/bg.mp4      background video
-    data/              contact messages (ignored by git)
+    public/index.html   home
+    public/about.html   about
+    public/quote.html   quote and contact
+    public/style.css    styles
+    public/script.js    interactions
+    public/bg.mp4       background video
+    api/repos.js        GitHub repos function
 
-## Hosting
-Use a Node host with a persistent disk. Static hosts such as GitHub Pages do not run the backend.
+## Deploy
+Import the repo into Vercel (framework preset: Other) and deploy.
+
+© Dipayan Hazra
