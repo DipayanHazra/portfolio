@@ -26,4 +26,4 @@ My personal portfolio: a three-page site with frosted glass panels over a video 
 ## Deploy
 Import the repo into Vercel (framework preset: Other) and deploy.
 
-© Dipayan Hazra
+© 2027 Dipayan Hazra
